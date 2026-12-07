@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lab 09 - Employee Data</title>
+    <style>
+        body {
+            font-family: times new roman, times, serif;
+            background-color: #f2f2f2;
+            margin: 18px;
+        }
+        h1 {
+            color: #000000;
+        }
+        button {
+            background-color: #008939;
+            color: white;
+            padding: 9px 17px;
+            font-family: inherit;
+            font-size: 16px;
+            border: 1px solid #dc1c1c;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #386080;
+        }
+        #employeeData {
+          margin-top: 20px;
+            overflow-x: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: white;
+        }
+        caption {
+            font-weight: bold;
+            text-align: left;
+            padding: 8px;
+        }
+        th, td {
+            border: 1px solid #f31313;
+          text-align: left;
+            padding: 7px;
+        }
+        th {
+            background-color: #00060d;
+            color: white;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #e4eaf0;
+        }
+        footer {
+            margin-top: 23px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Employee Directory</h1>
+    <p>Click the button below to view or hide the employee information.</p>
+    <button type="button" id="dataButton" onclick="toggleData()"
+        aria-controls="employeeData" aria-expanded="false">Get Employee Data</button>
+    <p id="message" role="status"></p>
+
+    <div id="employeeData" hidden>
+        <table>
+            <caption>Employee information</caption>
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">First Name</th>
+                    <th scope="col">Last Name</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Division</th>
+                    <th scope="col">Building</th>
+                    <th scope="col">Room</th>
+                </tr>
+            </thead>
+            <tbody id="employeeRows"></tbody>
+        </table>
+    </div>
+
+    <footer>
+        <p>Lab 09 - XML and JavaScript</p>
+        <p>Resource: <a href="https://www.geeksforgeeks.org/read-xml-file-and-print-the-details-as-tabular-data-by-using-javascript/">GeeksforGeeks XML tutorial</a>.</p>
+        <p>AI assistance: ChatGPT helped create the JavaScript toggle function,
+            update the button text, and prepare the employee data and page code.</p>
+    </footer>
+
+    <script>
+        // AI-assisted toggle: hide or show the table and change the button text.
+        function toggleData() {
+          let data = document.getElementById("employeeData");
+            let button = document.getElementById("dataButton");
+
+            if(data.hidden == false) {
+                data.hidden = true;
+                button.textContent = "Get Employee Data";
+                button.setAttribute("aria-expanded", "false");
+            } else {
+                loadXMLDoc();
+            }
+        }
+
+        // Read the XML file using the tutorial's XMLHttpRequest approach.
+        function loadXMLDoc() {
+            let request = new XMLHttpRequest();
+            let button = document.getElementById("dataButton");
+            let message = document.getElementById("message");
+            button.disabled = true;
+            message.textContent = "Loading employee data...";
+
+            request.onload = function() {
+                if (request.status == 200 && request.responseXML) {
+                    empDetails(request.responseXML);
+                    document.getElementById("employeeData").hidden = false;
+                    button.textContent = "Close Employee Data";
+                    button.setAttribute("aria-expanded", "true");
+                    message.textContent = "";
+                } else {
+                    message.textContent = "Could not load employee.xml.";
+                }
+                button.disabled = false;
+            };
+
+            request.onerror = function() {
+                message.textContent = "Could not load employee.xml. Open the page using a web server.";
+                button.disabled = false;
+            };
+
+            request.open("GET", "employee.xml", true);
+            request.send();
+        }
+
+        // Read each employee and add a row to the table.
+        function empDetails(xml) {
+            let employees = xml.getElementsByTagName("employee");
+            let rows = document.getElementById("employeeRows");
+            let fields = ["firstname", "lastname", "title", "division", "building", "room"];
+            rows.innerHTML = "";
+
+            for(let i = 0; i < employees.length; i++) {
+                let row = rows.insertRow();
+                row.insertCell().textContent = employees[i].getAttribute("id");
+
+                for (let j = 0; j < fields.length; j++) {
+                    let value = employees[i].getElementsByTagName(fields[j])[0];
+                    row.insertCell().textContent = value.textContent;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
