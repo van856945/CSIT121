@@ -1,0 +1,143 @@
+@font-face {
+  font-family: Pacifico;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/pacifico@latest/latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+.font-demo {
+  font-family: Pacifico, Arial, sans-serif;
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #ffffff;
+  background-image: url("background.jpg");
+}
+
+header, footer {
+  background-color: #065623;
+  color: white;
+  padding: 18px;
+  text-align: center;
+}
+
+.site-title {
+  font-size: 25px;
+  font-weight: bold;
+  margin: 0;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  display: block;
+  padding: 8px 13px;
+  color: rgb(255, 255, 255);
+  border: 1px solid #4c5156;
+  border-radius: 4px;
+}
+
+nav a:hover, nav a[aria-current="page"] {
+  background-color: transparent;
+  color: #17344d;
+}
+
+main {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 25px;
+  background-color: transparent;
+  border-radius: 6px;
+}
+
+h1, h2 {
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+h1 {
+  border-bottom: 2px solid #065623;
+  padding-bottom: 10px;
+}
+
+section {
+  margin-bottom: 25px;
+}
+
+main a {
+  color: #065623;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  padding: 15px;
+  background-color: transparent;
+  overflow-x: auto;
+}
+
+.references li {
+  margin-bottom: 18px;
+  padding-left: 2em;
+  text-indent: -2em;
+}
+
+.skip {
+  position: absolute;
+  left: 10px;
+  top: -100px;
+  padding: 8px;
+  background-color: white;
+  color: #000000;
+}
+
+.skip:focus {
+  top: 10px;
+}
+
+a:focus {
+  outline: 3px solid #e79b32;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 12px;
+    padding: 16px;
+  }
+  nav ul {
+    flex-direction: column;
+  }
+}
+
+figure {
+  margin: 15px 0;
+  padding: 15px;
+  border: none;
+  background-color: transparent;
+}
+
+figcaption {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.regular-demo {
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+  line-height: 1.4;
+}
+
