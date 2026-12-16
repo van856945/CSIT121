@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>Later projects | CSIT121 Portfolio</title>
+        <link href="style.css" rel="stylesheet">
+    </head>
+    <body>
+        <a class="skip-link" href="#content">Skip to main content</a>
+        <header>
+            <div class="header-inner">
+                <p class="site-name">CSIT121 <span>Portfolio</span></p>
+                <nav aria-label="Main navigation">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="foundations.html">Labs 02–05</a></li>
+                        <li><a aria-current="page" href="projects.html">Labs 06–10</a></li>
+                        <li><a href="reflection.html">Lessons Learned</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <main id="content">
+            <section class="page-intro">
+                <p class="subtitle">Coursework</p>
+                <h1>Later projects</h1>
+                <p>These projects apply the foundations to more complex pages, responsive layouts and interactive web content.</p>
+            </section>
+            <div class="lab-grid">
+                <article class="lab-card">
+                    <p class="subtitle">Lab 06</p>
+                    <h2>Responsive blog</h2>
+                    <p>The earlier blog is arranged for mobile and desktop screens with navigation to its posts.</p>
+                    <p class="lab-topic"><strong>Focus:</strong> Flexbox and media queries</p>
+                    <a class="button" href="https://van856945.github.io/CSIT121/lab06/index.html">View Lab 06</a>
+                </article>
+                <article class="lab-card">
+                    <p class="subtitle">Lab 07</p>
+                    <h2>Video game boss tier list</h2>
+                    <p>A ranking table and feedback form demonstrate accessible data presentation and form controls.</p>
+                    <p class="lab-topic"><strong>Focus:</strong> Tables and forms</p>
+                    <a class="button" href="https://van856945.github.io/CSIT121/lab07/index.html">View Lab 07</a>
+                </article>
+                <article class="lab-card">
+                    <p class="subtitle">Lab 08</p>
+                    <h2>Later course work</h2>
+                    <p>Explore the original project for this stage of the semester.</p>
+                    <p class="lab-topic"><strong>Focus:</strong> Lab 08 project</p>
+                    <a class="button" href="https://van856945.github.io/CSIT121/lab08/index.html">View Lab 08</a>
+                </article>
+                <article class="lab-card">
+                    <p class="subtitle">Lab 09</p>
+                    <h2>XML and JavaScript</h2>
+                    <p>An employee data example uses JavaScript to read XML and toggle a table of sample records.</p>
+                    <p class="lab-topic"><strong>Focus:</strong> Structured data and interactivity</p>
+                    <a class="button" href="https://van856945.github.io/CSIT121/lab09/index.html">View Lab 09</a>
+                </article>
+                <article class="lab-card">
+                    <p class="subtitle">Lab 10</p>
+                    <h2>WOFF2 research</h2>
+                    <p>A multi-page project explains web font formats, their importance and how to use them.</p>
+                    <p class="lab-topic"><strong>Focus:</strong> Web typography and research</p>
+                    <a class="button" href="https://van856945.github.io/CSIT121/lab10/index.html">View Lab 10</a>
+                </article>
+            </div>
+            <section class="content-box">
+                <h2>Responsive layout example</h2>
+                <p>A media query changes the layout when the screen becomes narrower. This portfolio uses the same idea to stack its cards on mobile.</p>
+                <pre><code>@media (max-width: 700px) {
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+            </section>
+        </main>
+        <footer>
+            <p>CSIT121 | Web Development | Final Project</p>
+        </footer>
+    </body>
+</html>
